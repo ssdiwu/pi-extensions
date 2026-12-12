@@ -1,0 +1,5 @@
+# 各插件是独立 git 仓库，不纳入本 meta 仓库
+pi-*/
+release-candidates/
+.DS_Store
+node_modules/
