@@ -1,8 +1,21 @@
 # Pi 扩展源码目录
 
-此目录集中存放 Pi 相关项目，均为独立 Git 仓库。各项目保留原名、提交历史、分支、远程仓库及本地修改；本目录本身不是 Git 仓库。
+此目录集中存放 Pi 相关项目，均为独立 Git 仓库。各项目保留原名、提交历史、分支、远程仓库及本地修改。本目录本身也是一个 Git 仓库（meta 仓库，托管于 [ssdiwu/pi-extensions](https://github.com/ssdiwu/pi-extensions)），只管理跨插件共享文件（`AGENTS.md`、本 README、`scripts/`、`docs/`）；各插件目录通过 `.gitignore` 排除，互不干扰。
 
-中文使用与开发说明见各插件的 `README-zh.md`，英文入口是 `README.md`。双语维护与发布记录的共同约定见[工作区维护约定](AGENTS.md)。
+在新机器上恢复本工作区：先克隆本 meta 仓库，再按下表逐个克隆插件仓库：
+
+```bash
+git clone https://github.com/ssdiwu/pi-extensions.git && cd pi-extensions
+for repo in pi-autoname pi-daily pi-dgoal pi-di18n pi-dteam pi-dusage \
+            pi-key-pool pi-marketplace pi-pdf-watermark pi-provider-ollama-cloud \
+            pi-reminders pi-session-insights pi-tinyfish pi-volcengine-agent-plan; do
+  git clone "https://github.com/ssdiwu/$repo.git"
+done
+```
+
+历史归档：`pi-di18n` 与 `pi-dgoal` 仓库中的 `archive/*` tag 保存了已废弃的草稿与 stash 恢复点，需要时可取回。
+
+中文使用与开发说明见各插件的 `README-zh.md`，英文入口是 `README.md`。双语维护与发布记录的共同约定见[工作区维护约定](AGENTS.md)。各插件文档变更的跨仓库一致性检查：`node scripts/check-docs-consistency.mjs`。
 
 ## 项目索引
 
