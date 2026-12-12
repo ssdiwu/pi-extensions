@@ -54,11 +54,6 @@ pi --offline --no-session --verbose
 
 ## 证据与恢复
 
-持久证据已保存在本记录旁：
+迁移验收已完成，机器采集的原始证据（目录与 Git 基线、文件指纹、配置备份、独立审查转储，约 5.9 MB）已于 2026-12-06 删除：其中含本机 `deviceId`、绝对路径和旧工作树回链等私有信息，不适合随公开仓库分发，且迁移后各仓库已继续演进，旧基线对当前状态已无比对价值。
 
-- [执行报告与基线](migration-2026-11-13-evidence/execution/REPORT.md)：目录与 Git 基线、配置及 README 备份、测试回执。
-- [加载验证](migration-2026-11-13-evidence/loading/LOAD-VALIDATION.md)：新会话启动与原生命令诊断实录。
-- [独立审查报告](migration-2026-11-13-evidence/review/审查报告.md)：附独立采集脚本、文件指纹比较与 Git 比较结果。
-- [恢复说明](migration-2026-11-13-evidence/execution/RESTORE.md)：恢复前核对现状和后续修改；反向搬迁后修复工作树回链，只反向替换本次路径改动，不能用旧配置整文件覆盖当前配置。
-
-证据中的 `/tmp/pi-migration-*` 是执行时原位置，持久副本中 `execution/`、`loading/`、`review/` 分别对应这些工作目录。原路径仅用于追溯，无需依赖临时目录继续使用项目。
+如需回溯迁移时的状态，以各仓库自身的 Git 历史为准；`pi-packages-manager-fork` 可从 [ssdiwu/pi-packages-manager](https://github.com/ssdiwu/pi-packages-manager) 重新克隆；`pi-quota-probes` 无 Git 历史，脚本与证据均已不可恢复。
