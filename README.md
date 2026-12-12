@@ -33,6 +33,7 @@ done
 | [pi-marketplace](pi-marketplace/README-zh.md) | 搜索、审查并安装 npm 上的 Pi 包，可补充 pi.dev 信息。 |
 | [pi-pdf-watermark](pi-pdf-watermark/README-zh.md) | 给 PDF 添加可调文字水印，支持居中或平铺。 |
 | [pi-reminders](pi-reminders/README-zh.md) | 通过 macOS 提醒事项管理个人提醒，使用 AppleScript 命令行接口。 |
+| [pi-session-insights](pi-session-insights/README-zh.md) | 从本地会话记录聚合消耗与活动，提供多维分析和项目化日报，只读。 |
 | [pi-tinyfish](pi-tinyfish/README-zh.md) | 提供基于 TinyFish 的网页搜索、抓取和目标驱动的浏览器自动化工具。 |
 ### 模型服务提供方扩展
 
