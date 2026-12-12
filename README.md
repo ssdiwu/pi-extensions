@@ -1,6 +1,6 @@
 # Pi 扩展源码目录
 
-此目录集中存放 Pi 相关项目，均为独立 Git 仓库。各项目保留原名、提交历史、分支、远程仓库及本地修改。本目录本身也是一个 Git 仓库（meta 仓库，托管于 [ssdiwu/pi-extensions](https://github.com/ssdiwu/pi-extensions)），只管理跨插件共享文件（`AGENTS.md`、本 README、`scripts/`、`docs/`）；各插件目录通过 `.gitignore` 排除，互不干扰。
+此目录集中存放 Pi 相关项目，均为独立 Git 仓库。各项目保留原名、提交历史、分支、远程仓库及本地修改。本目录本身也是一个 Git 仓库（meta 仓库，托管于 [ssdiwu/pi-extensions](https://github.com/ssdiwu/pi-extensions)），只管理跨插件共享文件（`AGENTS.md`、本 README、`scripts/`）；各插件目录通过 `.gitignore` 排除，互不干扰。
 
 在新机器上恢复本工作区：先克隆本 meta 仓库，再按下表逐个克隆插件仓库：
 
@@ -13,7 +13,7 @@ for repo in pi-autoname pi-daily pi-dgoal pi-di18n pi-dteam pi-dusage \
 done
 ```
 
-历史归档：`pi-di18n` 与 `pi-dgoal` 仓库中的 `archive/*` tag 保存了已废弃的草稿与 stash 恢复点，需要时可取回。
+各插件仓库中的 tag 均为 npm 发布版本，与 `CHANGELOG.md` 中的版本段对应。
 
 中文使用与开发说明见各插件的 `README-zh.md`，英文入口是 `README.md`。双语维护与发布记录的共同约定见[工作区维护约定](AGENTS.md)。各插件文档变更的跨仓库一致性检查：`node scripts/check-docs-consistency.mjs`。
 
@@ -84,10 +84,6 @@ node scripts/check-docs-consistency.mjs --json     # 机读输出
 
 已知未覆盖：代码注释里引用的文档路径（例如写在注释中的 `doc/xxx.md`）、README 正文承诺与代码行为的语义一致性、Unreleased 条目是否真对应当前版本号。这些无法机器判定，仍需人工或独立审查。
 
-## 迁移与后续
-
-目录迁移、活动路径修正和当前已启用扩展的加载验证已执行。具体检查结果、未通过项和独立审查状态见[迁移记录](docs/migration-2026-11-13.md)。
-
-2026-12-04 在 Pi 1.8.0 适配版之后，对 14 个扩展做了 `507-reframe` 审视并修复其中 7 个的缺陷，发布记录、候选包与 SHA256 见 [release-candidates/pi-1.8.1](release-candidates/pi-1.8.1/README.md)。
+## 后续
 
 批量状态查看、远程更新检查和安全批量更新入口属于后续阶段，目前尚未实现。后续实现需保留各仓库独立性，遇到未提交修改或分支分叉时单独报告，不能覆盖本地工作。
